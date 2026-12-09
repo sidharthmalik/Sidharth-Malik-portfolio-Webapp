@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="wrap">
+  <div class="hero">
+    <canvas id="flow" aria-hidden="true"></canvas>
+    <div class="hero-copy">
+      <span class="chip">{{ profile.title }} · {{ profile.location }}</span>
+      <h1>{{ profile.tagline }}</h1>
+      <p>{{ profile.about }}</p>
+      <div class="btns"><a class="pill solid" href="/projects">View projects</a><a class="pill" href="/lab">Open the Live Lab</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap sec" id="projects">
+  <h2>Projects you can run</h2>
+  <p class="sub">Each one works in your browser. Nothing to install.</p>
+  {% include "_cards.html" %}
+</section>
+
+<section class="wrap sec" id="about">
+  <h2>About</h2>
+  <div class="two">
+    <div><p class="big">{{ profile.message|safe }}</p><p class="sub">“{{ profile.quote }}”</p></div>
+    <ul class="list">{% for e in profile.education %}<li>{{ e.degree }}<em>{{ e.note }}</em></li>{% endfor %}</ul>
+  </div>
+  <div class="skills">{% for s in profile.skills %}<div><b>{{ s.name }}</b><span>{{ s.kind }}</span></div>{% endfor %}</div>
+</section>
+
+<section class="wrap sec">
+  <div class="cta"><h2>Have data that needs a story?</h2><a class="pill solid" href="/contact">Get in touch</a></div>
+</section>
+{% endblock %}

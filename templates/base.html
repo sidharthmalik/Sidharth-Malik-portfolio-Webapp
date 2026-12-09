@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ profile.name }} · {{ profile.title }}{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top wrap">
+  <a class="logo" href="/"><i></i>{{ profile.first }}</a>
+  <nav>
+    <a href="/projects" {% if request.url.path.startswith('/projects') %}class="on"{% endif %}>Projects</a>
+    <a href="/lab">Live Lab</a>
+    <a href="/#about">About</a>
+    <a href="/contact" {% if request.url.path == '/contact' %}class="on"{% endif %}>Contact</a>
+  </nav>
+  <a class="pill" href="/contact">Get in touch</a>
+</header>
+{% block content %}{% endblock %}
+<footer class="wrap foot">
+  <span>© {{ profile.year }} {{ profile.name }}</span>
+  {% include "_social.html" %}
+</footer>
+<script src="/static/main.js"></script>
+</body>
+</html>

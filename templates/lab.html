@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Live Lab · {{ profile.name }}</title>
+  <link rel="stylesheet" href="/static/css/lab.css">
+  <style>:root{--bg:#05040a;--accent:#a78bfa;--accent-ink:#05040a}</style>
+</head><body>
+<header class="lab-head"><a class="back" href="/">← Back to portfolio</a>
+  <h1>Live Lab</h1><p class="sub">Four demos running in your browser.</p>
+  <div class="tabs" id="tabs">
+    <button class="tab" data-t="sql">SQL playground</button><button class="tab" data-t="rfm">Segmentation</button>
+    <button class="tab" data-t="leads">Lead scoring</button><button class="tab" data-t="movies">Movies</button>
+  </div></header>
+<main>
+<section class="panel" id="panel-sql"><h2>SQL playground</h2><p class="muted small">SQLite on a 1,500-row sample of retail orders. Ctrl+Enter runs your query.</p>
+  <div class="controls"><select id="sql-preset"></select><button class="btn" id="sql-run">Run</button><button class="btn ghost" id="sql-reset">Reset data</button></div>
+  <textarea id="sql-input" rows="9" spellcheck="false"></textarea><div class="status" id="sql-status"></div><div class="table-wrap" id="sql-out"></div>
+  <p class="schema">Table <code>superstore</code>: order_id, order_date, ship_mode, segment, region, state, category, sub_category, product_name, sales, quantity, discount, profit</p></section>
+
+<section class="panel" id="panel-rfm"><h2>Customer segmentation</h2><p class="muted small">RFM features, log-scaled, clustered with K-Means. Upload your own transactions CSV (Online Retail II columns) or use the sample.</p>
+  <div class="controls"><button class="btn" id="rfm-sample">Use sample data</button>
+    <label class="btn ghost file">Upload CSV<input type="file" id="rfm-file" accept=".csv" hidden></label>
+    <label class="inline">Segments <input type="range" id="rfm-k" min="2" max="8" value="4"><b id="rfm-k-val">4</b></label>
+    <label class="inline">X <select id="rfm-x"><option value="R">Recency</option><option value="F">Frequency</option><option value="M">Monetary</option></select></label>
+    <label class="inline">Y <select id="rfm-y"><option value="M">Monetary</option><option value="F">Frequency</option><option value="R">Recency</option></select></label></div>
+  <div class="status" id="rfm-status"></div><div class="chart-box"><canvas id="rfm-chart"></canvas></div><div class="table-wrap" id="rfm-table"></div></section>
+
+<section class="panel" id="panel-leads"><h2>Lead scoring</h2><p class="muted small" id="lead-model"></p>
+  <div class="grid2"><div class="card"><h3>Lead details</h3>
+    <div class="row2"><label class="field">Company<input type="text" id="ld-company" value="Apex Auto Components"></label><label class="field">City<input type="text" id="ld-city" value="Ludhiana"></label></div>
+    <div class="row2"><label class="field">Industry<select id="ld-industry"></select></label><label class="field">Lead source<select id="ld-source"></select></label></div>
+    <div class="row2"><label class="field">Employees<input type="number" id="ld-employees" value="60" min="1"></label><label class="field">Years in business<input type="number" id="ld-years" value="12" min="0"></label></div>
+    <div class="row2"><label class="field">Rating <span id="ld-rating-val">4.2</span><input type="range" id="ld-rating" min="1" max="5" step="0.1" value="4.2"></label><label class="field">Reviews<input type="number" id="ld-reviews" value="80" min="0"></label></div>
+    <div class="checks"><label><input type="checkbox" id="ld-website" checked>Website</label><label><input type="checkbox" id="ld-email" checked>Email found</label><label><input type="checkbox" id="ld-phone">Phone verified</label></div></div>
+  <div class="card"><h3>Score</h3><div class="score"><span id="ld-score">0</span><small>/100</small><span class="tier" id="ld-tier"></span></div>
+    <h3 style="margin-top:18px">What moved the score</h3><div class="drivers" id="ld-drivers"></div>
+    <button class="btn" id="ld-email-btn">Draft cold email</button><pre class="email" id="ld-email-out"></pre></div></div>
+  <h3 style="margin-top:28px">Sample leads (click a row to load it)</h3><div class="table-wrap" id="ld-table"></div></section>
+
+<section class="panel" id="panel-movies"><h2>Movie recommender</h2><p class="muted small">TF-IDF on genres, keywords, director and era, ranked by cosine similarity.</p>
+  <div class="controls"><input type="text" id="mv-input" list="mv-list" placeholder="Type a movie you like…"><datalist id="mv-list"></datalist>
+    <select id="mv-genre"><option value="">All genres</option></select><button class="btn ghost" id="mv-example">Try an example</button><button class="btn ghost" id="mv-clear">Clear</button></div>
+  <div class="chips" id="mv-chips"></div><div class="status" id="mv-status"></div><div class="cards" id="mv-results"></div></section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/sql-wasm.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+<script>
+(function(){var T=["sql","rfm","leads","movies"],tabs=document.querySelectorAll(".tab");
+function show(){var h=location.hash.slice(1);if(T.indexOf(h)<0)h="sql";
+tabs.forEach(function(b){b.classList.toggle("active",b.dataset.t===h)});
+T.forEach(function(t){document.getElementById("panel-"+t).classList.toggle("active",t===h)});}
+tabs.forEach(function(b){b.onclick=function(){location.hash=b.dataset.t}});
+addEventListener("hashchange",show);show();})();
+</script>
+<script src="/static/js/lab-sql.js"></script><script src="/static/js/lab-rfm.js"></script>
+<script src="/static/js/lab-leads.js"></script><script src="/static/js/lab-movies.js"></script>
+</body></html>

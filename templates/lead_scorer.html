@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Lead Scorer · {{ profile.name }}{% endblock %}
+{% block content %}
+<section class="wrap sec first"><h1 class="page">Lead Scorer</h1>
+<p class="sub">A Gradient Boosting model served from Hugging Face Spaces. <a class="inl" href="{{ demo_url }}" target="_blank" rel="noopener">Open in a new tab</a></p>
+<iframe class="demo" src="{{ demo_url }}" title="Lead Scorer demo" loading="lazy"></iframe></section>
+{% endblock %}

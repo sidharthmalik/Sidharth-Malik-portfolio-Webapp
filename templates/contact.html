@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Contact · {{ profile.name }}{% endblock %}
+{% block content %}
+<section class="wrap sec first"><h1 class="page">Contact</h1>
+<p class="sub">The fastest way to reach me is email.</p>
+<a class="mail" href="mailto:{{ profile.email }}">{{ profile.email }}</a>
+{% include "_social.html" %}</section>
+{% endblock %}

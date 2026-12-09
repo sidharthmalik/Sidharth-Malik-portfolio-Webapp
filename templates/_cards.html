@@ -1,0 +1,10 @@
+<div class="grid">
+{% for p in projects %}
+  <a class="card" href="{{ p.link }}">
+    <h3>{{ p.name }}</h3>
+    <p>{{ p.desc }}</p>
+    <div class="tags">{% for t in p.tags %}<span>{{ t }}</span>{% endfor %}</div>
+    <span class="go">{{ p.cta }} →</span>
+  </a>
+{% endfor %}
+</div>
